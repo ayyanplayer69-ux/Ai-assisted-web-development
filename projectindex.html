@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ayyan Portfolio | Home</title>
+    <link href="style.css" rel="stylesheet"> 
+</head> 
+<body>
+
+    <nav>
+        <a href="projectindex.html">Home</a> | 
+        <a href="projectcv.html">CV</a>
+    </nav>
+
+    <main>
+        <h1>Welcome to my website</h1>   
+
+        <table>
+            <tr>
+                <td>
+                    <!-- new: wrapping the image  so CSS can attach an overlay effect -->
+                    <span id="profile-pic-wrapper">
+                        <img id="profile-pic" src="" alt="Profile Picture" width="150">
+                    </span>
+                </td>
+                <td>
+                    <h2>Personal Information</h2>
+                    <!-- new: using label/value div pairs instead of a plain list for structured display -->
+                    <div class="info-row">
+                        <span class="info-label">Name</span>
+                        <span class="info-value" id="user-name">Loading...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value" id="user-email">Loading...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Birthday</span>
+                        <span class="info-value" id="user-birthday">Loading...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Current Time</span>
+                        <span class="info-value" id="datetime-display">--:--:--</span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <!-- new: empty container div populated  to hold generated cube elements -->
+    <div id="cube-field"></div>
+    <!-- new:  element used as a drawing surface for the JS static-text effect -->
+    <h1><canvas id="static-name" width="600" height="100"></canvas></h1>
+
+    <script src="app.js"></script>
+</body>
+</html>

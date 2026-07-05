@@ -1,0 +1,437 @@
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+    background-color: rgb(0, 0, 0);
+    color: #ffffff;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+}
+
+p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+}
+
+img {
+  width: 200px;
+  height: 200px;
+  border: 10px solid #ffffff;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+section {
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.container {
+    padding: 0 20px;
+}
+
+ul {
+    text-align: left;
+}
+
+#skills-section {
+    display: none;
+}
+
+.card {
+    background-color: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 15px 0;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* new:  stagger animation delays across sibling elements */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.25s; }
+.card:nth-child(3) { animation-delay: 0.4s; }
+
+button, .btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 30px;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover, .btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    transform: scale(1.05);
+}
+
+button:active, .btn:active {
+    transform: scale(0.97);
+}
+
+/* new: using @keyframes  to keep the end state after animating */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlideUp 0.8s ease forwards;
+}
+
+@keyframes fadeSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* new: using perspective and 3D transforms to build a rotating cube out of flat divs */
+#cube-field {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    perspective: 1000px;
+}
+
+.cube {
+    position: absolute;
+    /* new: transform-style: preserve 3d keeps child faces positioned in 3D space instead of flattening them */
+    transform-style: preserve-3d;
+    animation: floatCube linear infinite;
+}
+
+.cube-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* new: using calc()  to position each cube face along the z-axis */
+.face-front  { transform: translateZ(calc(var(--s) / 2)); }
+.face-back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.face-right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.face-left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.face-top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.face-bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+@keyframes floatCube {
+    0% { transform: translateY(0) rotateX(0) rotateY(0) rotateZ(0); }
+    50% { transform: translateY(-40px) rotateX(180deg) rotateY(180deg) rotateZ(90deg); }
+    100% { transform: translateY(0) rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+/* new: using pointer-events: none so an overlay can sit on top of the page without blocking clicks */
+#cursor-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+#cursor-trail svg {
+    width: 100%;
+    height: 100%;
+}
+
+#cursor-trail path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.6;
+}
+
+/* new: combining perspective on the parent with preserve 3d on children for a mouse reactive tilt */
+
+nav {
+    perspective: 600px;
+    padding: 20px;
+}
+
+nav a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 10px 18px;
+    margin: 0 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+nav a:hover {
+    transform: rotateX(10deg) rotateY(-10deg) translateZ(10px) scale(1.08);
+    /* new: layering multiple box-shadow values to create a soft glow effect */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+nav a:active {
+    transform: rotateX(5deg) rotateY(-5deg) translateZ(5px) scale(1.02);
+}
+
+/* new: using a CSS @keyframes animation on page load instead of JS to reveal an element, so it works even if JS fails */
+
+table {
+    width: 80%;
+    max-width: 700px;
+    margin: 30px auto;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    border-collapse: separate;
+    border-spacing: 0;
+    /* new: using linear-gradient as a background for subtle depth instead of a flat colour */
+    background: linear-gradient(145deg, #141414, #0a0a0a);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 4px 12px rgba(255, 255, 255, 0.04);
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    overflow: hidden;
+    animation: tableReveal 0.8s ease forwards;
+}
+
+@keyframes tableReveal {
+    from {
+        opacity: 0;
+        transform: perspective(1000px) rotateX(10deg) translateY(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(2deg) translateY(0) scale(1);
+    }
+}
+
+table:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-6px);
+    box-shadow:
+        0 30px 50px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(255, 255, 255, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+th {
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 20px 25px;
+}
+
+/* new: using flexbox to align a label and value on opposite ends of a row */
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.98rem;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.info-value {
+    color: #ffffff;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* new: font variant numeric: tabula -nums stops digits changing width as the clock updates */
+#datetime-display {
+    font-variant-numeric: tabular-nums;
+}
+
+/* new: using ::before with content to add a custom bullet character instead of the default list-style */
+
+ul#education-list li,
+ul#skills-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    list-style: none;
+    padding-left: 20px;
+    position: relative;
+}
+
+ul#education-list li::before,
+ul#skills-list li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+ul#education-list li:last-child,
+ul#skills-list li:last-child {
+    border-bottom: none;
+}
+
+/* new: using cubic-bezier() to create a custom, non linear easing curve for a transition */
+#static-name {
+    transition: transform 1.2s cubic-bezier(0.6, -0.28, 0.53, 1.55),
+                opacity 1s ease;
+}
+
+#static-name.shrink-through {
+    transform: scale(0.05) translateY(150px);
+    opacity: 0;
+}
+
+/* new: using steps() timing function instead of ease/linear so the animation jumps between frames like a glitch, instead of smoothly interpolating */
+
+#profile-pic-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    height: 200px;
+}
+
+#profile-pic {
+    position: relative;
+    filter: none;
+}
+
+#profile-pic.glitching {
+    animation: glitchBuffer 0.9s steps(1, end);
+}
+
+/* new: using multiple closely spaced keyframe percentages to fake a rapid strobing/jitter effect */
+@keyframes glitchBuffer {
+    0%   { transform: translate(0, 0) scale(1);         filter: grayscale(1) contrast(2) brightness(1); opacity: 1; }
+    5%   { transform: translate(-12px, 6px) scale(1.03); filter: grayscale(1) contrast(3) brightness(2);   opacity: 0.6; }
+    10%  { transform: translate(10px, -8px) scale(0.97); filter: grayscale(1) contrast(1) brightness(0.2); opacity: 1; }
+    15%  { transform: translate(-8px, 10px) scale(1.02); filter: grayscale(1) contrast(4) brightness(1.8); opacity: 0.7; }
+    20%  { transform: translate(12px, -4px) scale(1);    filter: grayscale(1) contrast(2.5) brightness(0.3); opacity: 1; }
+    25%  { transform: translate(-10px, -6px) scale(1.04);filter: grayscale(1) contrast(1) brightness(2.2); opacity: 0.5; }
+    30%  { transform: translate(6px, 8px) scale(0.96);   filter: grayscale(1) contrast(3.5) brightness(0.4); opacity: 1; }
+    35%  { transform: translate(-14px, 2px) scale(1);    filter: grayscale(1) contrast(1.5) brightness(1.9); opacity: 0.6; }
+    40%  { transform: translate(8px, -10px) scale(1.03); filter: grayscale(1) contrast(2.8) brightness(0.3); opacity: 1; }
+    45%  { transform: translate(-6px, 6px) scale(0.98);  filter: grayscale(1) contrast(1) brightness(2.4); opacity: 0.5; }
+    50%  { transform: translate(10px, 4px) scale(1);     filter: grayscale(1) contrast(4) brightness(0.5); opacity: 1; }
+    55%  { transform: translate(-8px, -8px) scale(1.02); filter: grayscale(1) contrast(2) brightness(1.7); opacity: 0.7; }
+    60%  { transform: translate(6px, 10px) scale(0.97);  filter: grayscale(1) contrast(3) brightness(0.4); opacity: 1; }
+    65%  { transform: translate(-10px, -2px) scale(1);   filter: grayscale(1) contrast(1.2) brightness(2); opacity: 0.6; }
+    70%  { transform: translate(4px, 8px) scale(1.02);   filter: grayscale(1) contrast(2.6) brightness(0.6); opacity: 1; }
+    75%  { transform: translate(-6px, -6px) scale(0.98); filter: grayscale(1) contrast(1) brightness(1.6); opacity: 0.8; }
+    80%  { transform: translate(8px, 2px) scale(1);      filter: grayscale(1) contrast(2.2) brightness(0.7); opacity: 1; }
+    85%  { transform: translate(-4px, 4px) scale(1.01);  filter: grayscale(1) contrast(1.4) brightness(1.4); opacity: 0.9; }
+    90%  { transform: translate(2px, -4px) scale(0.99);  filter: grayscale(1) contrast(1.8) brightness(0.9); opacity: 1; }
+    95%  { transform: translate(-2px, 2px) scale(1);     filter: grayscale(1) contrast(1.2) brightness(1.1); opacity: 1; }
+    100% { transform: translate(0, 0) scale(1);          filter: none; opacity: 1; }
+}
+
+/* new: using repeating-linear gradient to generate a scanline/stripe pattern instead of an image */
+#profile-pic-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.4) 0px,
+        rgba(255, 255, 255, 0.4) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    opacity: 0;
+    pointer-events: none;
+    /* new: mix-blend-mode changes how this layer's colours combine with the layer beneath it */
+    mix-blend-mode: overlay;
+    z-index: 2;
+}
+
+#profile-pic-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.5) 0px,
+        rgba(0, 0, 0, 0.5) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    z-index: 2;
+}
+
+#profile-pic-wrapper.glitching::before,
+#profile-pic-wrapper.glitching::after {
+    animation: staticFlash 0.9s steps(1, end);
+}
+
+@keyframes staticFlash {
+    0%   { opacity: 0.9; }
+    10%  { opacity: 0.3; }
+    20%  { opacity: 0.95; }
+    30%  { opacity: 0.2; }
+    40%  { opacity: 0.85; }
+    50%  { opacity: 0.4; }
+    60%  { opacity: 0.9; }
+    70%  { opacity: 0.3; }
+    80%  { opacity: 0.7; }
+    90%  { opacity: 0.2; }
+}

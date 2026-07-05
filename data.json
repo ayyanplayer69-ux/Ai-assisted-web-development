@@ -1,0 +1,19 @@
+{
+  "personalInfo": {
+    "name": "Muhammad Ayyan",
+    "email": "m.ayyan@lancster.ac",
+    "birthday": "17/06/2007",
+    "avatar": "projectayyan.jpg"
+  },
+  "education": [
+    "Pakistan International School Riyadh",
+    "Elite Private School",
+    "Lancaster University Leipzig"
+  ],
+  "skills": [
+    "GitHub",
+    "Python",
+    "CSS",
+    "JavaScript"
+  ]
+}
